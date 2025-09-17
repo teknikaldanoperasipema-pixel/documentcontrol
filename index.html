@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Login Test</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: #333;
+    }
+    #userInfo {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      display: inline-block;
+      text-align: left;
+    }
+    img {
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <h1>Google Login Test</h1>
+
+  <!-- Google Sign In -->
+  <div id="g_id_onload"
+       data-client_id="748880456839-gdbc7shesgba3lce2tpemjoihum3f2uc.apps.googleusercontent.com"
+       data-context="signin"
+       data-ux_mode="popup"
+       data-callback="handleCredentialResponse"
+       data-auto_prompt="false">
+  </div>
+
+  <div class="g_id_signin" 
+       data-type="standard"
+       data-shape="rectangular"
+       data-theme="outline"
+       data-text="signin_with"
+       data-size="large"
+       data-logo_alignment="left">
+  </div>
+
+  <!-- Tempat info user -->
+  <div id="userInfo"></div>
+
+  <script>
+    function handleCredentialResponse(response) {
+      // Decode JWT token
+      const data = JSON.parse(atob(response.credential.split('.')[1]));
+      console.log("User data:", data);
+
+      // Tampilkan info user di halaman
+      document.getElementById("userInfo").innerHTML = `
+        <p><b>Halo, ${data.name}</b></p>
+        <p>Email: ${data.email}</p>
+        <img src="${data.picture}" alt="Foto Profil"/>
+      `;
+    }
+  </script>
+</body>
+</html>
